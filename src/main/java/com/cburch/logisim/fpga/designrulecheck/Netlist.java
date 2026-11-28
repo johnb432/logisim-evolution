@@ -1817,7 +1817,6 @@ public class Netlist {
           final var rootNetBitIndex = getRootNetIndex(connection, (byte) bitid);
           if (rootNetBitIndex < 0) {
             Reporter.report.addFatalErrorFmt(
-                // FIXME: Some "BUG:" have 2 spaces, other just 1. Is this intentional or all can have 1 (multiple places)?
                 "BUG: Unable to find a root-net bit-index for a normal component\n ==> %s:%d\n",
                 this.getClass().getName().replace(".", "/"),
                 Thread.currentThread().getStackTrace()[2].getLineNumber());

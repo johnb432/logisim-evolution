@@ -103,6 +103,21 @@ public class Project {
     }
   }
 
+  public boolean isBlank() {
+    final var file = getLogisimFile();
+    final var main = file.getMainCircuit();
+    final var builtInLibs = file.getLoader().getBuiltin().getLibraries();
+
+    return Projects.getOpenProjects().size() == 1 &&
+        !isFileDirty() &&
+        main != null &&
+        main.getComponents().isEmpty() &&
+        file.getLoader().getMainFile() == null &&
+        file.getCircuitCount() == 1 &&
+        file.getVhdlContents().isEmpty() &&
+        file.getLibraries().stream().filter(lib -> !builtInLibs.contains(lib)).toList().isEmpty();
+  }
+
   private static class ActionData {
     final CircuitState circuitState;
     final HdlModel hdlModel;
@@ -605,6 +620,7 @@ public class Project {
       for (final var l : fileListeners) {
         old.removeLibraryListener(l);
       }
+      old.stopAutosaveThread(true);
     }
     if (optionsFrame != null) {
       optionsFrame.dispose();

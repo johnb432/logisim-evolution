@@ -55,7 +55,7 @@ class Measures {
 
     // compute character sizes
     final var font = hex.getFont();
-    FontMetrics fm = g != null ? g.getFontMetrics(font) : (font != null ? hex.getFontMetrics(font) : null);
+    final var fm = g != null ? g.getFontMetrics(font) : (font != null ? hex.getFontMetrics(font) : null);
     int charWidth;
     int spaceWidth;
     int lineHeight;

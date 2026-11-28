@@ -133,10 +133,8 @@ class MenuFile extends Menu implements ActionListener {
       final var newProj =
           ProjectActions.doOpen(
               baseProj == null ? null : baseProj.getFrame(), baseProj);
-      if (newProj != null
-          && proj != null
-          && proj.isBlank()) {
-        proj.getFrame().dispose();
+      if (newProj != null && proj != null && proj.isBlank()) {
+        ProjectActions.doClose(proj);
       }
     } else if (src == close && proj != null) {
       // If a single unedited project is open, don't reopen a new project
@@ -145,7 +143,7 @@ class MenuFile extends Menu implements ActionListener {
       var result = 0;
       if (proj.isFileDirty()) {
         final var message = String.format(S.get("confirmDiscardMessage"), proj.getLogisimFile().getName());
-        String[] options = {S.get("saveOption"), S.get("discardOption"), S.get("cancelOption")};
+        final String[] options = {S.get("saveOption"), S.get("discardOption"), S.get("cancelOption")};
         result =
             OptionPane.showOptionDialog(
                 OptionPane.getFrameForComponent(this),

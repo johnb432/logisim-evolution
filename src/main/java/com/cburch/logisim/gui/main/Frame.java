@@ -1004,6 +1004,12 @@ public class Frame extends LFrame.MainWindow implements LocaleListener {
       setAttrTableModel(new AttrTableComponentModel(project, circ, comp));
     }
   }
+  
+  @Override
+  public void dispose() {
+    timer.cancel();
+    super.dispose();
+  }
 
   class MyProjectListener implements ProjectListener, LibraryListener, CircuitListener, PropertyChangeListener, ChangeListener {
     public void attributeListChanged(AttributeEvent e) {
@@ -1076,6 +1082,8 @@ public class Frame extends LFrame.MainWindow implements LocaleListener {
           final var oldTool = (Tool) event.getOldData();
           final var newTool = (Tool) event.getData();
           viewAttributes(oldTool, newTool, true);
+        } else if (action == ProjectEvent.UNDO_COMPLETE || action == ProjectEvent.REDO_COMPLETE) {
+          viewAttributes(project.getTool(), true);
         }
       } else if (action == ProjectEvent.UNDO_COMPLETE || action == ProjectEvent.REDO_COMPLETE) {
         viewAttributes(project.getTool(), true);
@@ -1104,11 +1112,7 @@ public class Frame extends LFrame.MainWindow implements LocaleListener {
 
     @Override
     public void windowClosing(WindowEvent e) {
-      if (confirmClose(S.get("confirmCloseTitle"))) {
-        layoutCanvas.closeCanvas();
-        timer.cancel();
-        Frame.this.dispose();
-      }
+      ProjectActions.doClose(project);
     }
 
     @Override

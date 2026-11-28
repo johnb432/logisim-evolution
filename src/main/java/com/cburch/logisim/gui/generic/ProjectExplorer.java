@@ -412,6 +412,25 @@ public class ProjectExplorer extends JTree implements LocaleListener {
     public void keyTyped(KeyEvent e) {}
 
     //
+    // KeyListener methods
+    //
+    @Override
+    public void keyPressed(KeyEvent e) {
+      if (e.getKeyCode() == KeyEvent.VK_F2) {
+        final var path = getSelectionPath();
+        if (path != null && listener != null) {
+          listener.renameRequested(new Event(path));
+        }
+      }
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {}
+
+    @Override
+    public void keyTyped(KeyEvent e) {}
+
+    //
     // project/library file/circuit listener methods
     //
     @Override

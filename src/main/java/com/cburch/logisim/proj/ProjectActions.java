@@ -493,6 +493,15 @@ public final class ProjectActions {
     return ret;
   }
 
+  public static void doClose(Project proj) {
+    final var frame = proj.getFrame();
+    if (!frame.confirmClose()) {
+        return;
+    }
+    frame.getCanvas().closeCanvas();
+    frame.dispose();
+}
+
   public static void doQuit() {
     final var top = Projects.getTopFrame();
     top.savePreferences();

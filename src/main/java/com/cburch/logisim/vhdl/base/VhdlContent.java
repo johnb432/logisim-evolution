@@ -226,9 +226,8 @@ public class VhdlContent extends HdlContent {
       return false;
     }
     final var circ = file.getMainCircuit();
-    final var proj = circ == null ? null : circ.getProject();
     OptionPane.showMessageDialog(
-        proj.getFrame(), err, S.get("validationParseError"), OptionPane.ERROR_MESSAGE);
+        circ == null ? null : circ.getProject().getFrame(), err, S.get("validationParseError"), OptionPane.ERROR_MESSAGE);
     return true;
   }
 

@@ -217,10 +217,9 @@ public class LogFrame extends LFrame.SubWindowWithSimulation {
     myListener.localeChanged();
     setMinimumSize(new Dimension(300, 200));
     pack();
-    
+
     // Try to place below circuit window, or at least near bottom of screen,
     // using same width as circuit window.
-    // final var d = frame.getGraphicsConfiguration().getBounds();
     final var d = GraphicsUtil.getScreenBounds(frame);
     final var r = frame.getBounds();
     final var h = getSize().height;

@@ -3,6 +3,26 @@
 # Changes #
 
 * @dev (????-??-??)
+
+* v5.1.0 (2026-11-26)
+  * Fixed multi-bit buses turning black with dark themes when selecting simulation color presets,
+    and replaced the preset buttons with a dropdown in Simulation Preferences(@friendsgamingyt611-sys).
+  * Fixed the Unified Header Bar not displaying or listing VHDL entities (@friendsgamingyt611-sys).
+  * Fixed the Int to FP component rounding some integers wider than 53 bits one step wrong when
+    converting them to 32 bit floats (@emincan2000).
+  * Drew the internal logic diagram of TTL 74161 (@Vadimatorik).
+  * Fixed the FP Round component turning values beyond the long range, infinities and NaN into
+    9.223372036854776E18 or 0 in its truncate and round modes (@emincan2000).
+  * Added missing cache instructions of the NIOS-V g CPU to be able to simulate the programs in the SOC environment (@BFH-ktt1).
+  * Drew the internal logic diagram of TTL 74365 (@Vadimatorik).
+  * Drew the internal logic diagram of TTL 74138 (@Vadimatorik).
+  * Drew the internal logic diagram of TTL 74266 (@Vadimatorik).
+  * Drew the internal logic diagram of TTL 74194 (@Vadimatorik).
+  * Drew the internal logic diagram of TTL 744017 (@Vadimatorik).
+  * Fixed the Exponentiator returning 1 or failing with an exception for exponents of 2^31 or more
+    when it is unsigned or wider than 32 bits (@emincan2000).
+  * Fixed the file browser reopening in the Windows Recent Items folder after creating a folder there
+    [#3211] (@LachlanMayes).
   * Added a `--load-lib` command line option to load JAR and Logisim libraries at startup [#2966] (@DhruviiPatell).
   * Add (v)hdl support for the floating point Absolute component (@zOnlyKroks)
   * Drew the internal logic diagram of TTL 74123 (@Vadimatorik).

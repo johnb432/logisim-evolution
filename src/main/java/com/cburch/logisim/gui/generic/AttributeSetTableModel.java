@@ -21,7 +21,6 @@ import com.cburch.logisim.data.AttributeSet;
 import com.cburch.logisim.fpga.gui.HdlColorRenderer;
 import com.cburch.logisim.instance.StdAttr;
 import com.cburch.logisim.vhdl.base.VhdlEntity;
-
 import java.awt.Component;
 import java.awt.Window;
 import java.util.ArrayList;
@@ -132,7 +131,6 @@ public abstract class AttributeSetTableModel implements AttrTableModel, Attribut
         fireValueChanged(index);
       }
     }
-
     if (attr == StdAttr.LABEL || attr == CircuitAttributes.NAME_ATTR || attr == VhdlEntity.NAME_ATTR) {
       fireTitleChanged();
     }

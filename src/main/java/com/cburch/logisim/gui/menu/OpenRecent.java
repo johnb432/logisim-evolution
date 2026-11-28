@@ -121,7 +121,7 @@ class OpenRecent extends JMenu implements PropertyChangeListener {
       // successfully, then go ahead and close the old blank window.
       // TODO: and has no subwindows or dialogs open?
       if (newProj != null && proj != null && proj.isBlank()) {
-        proj.getFrame().dispose();
+        ProjectActions.doClose(proj);
       }
     }
   }

@@ -13,7 +13,6 @@ import com.cburch.logisim.circuit.Simulator;
 import com.cburch.logisim.circuit.SubcircuitFactory;
 
 import static com.cburch.logisim.gui.Strings.S;
-
 import com.cburch.logisim.gui.generic.ProjectExplorer;
 import com.cburch.logisim.gui.icons.symbolic.ChevronDownIcon;
 import com.cburch.logisim.gui.icons.symbolic.PauseIcon;
@@ -224,7 +223,7 @@ public class UnifiedHeaderBar extends JPanel implements LocaleListener, ProjectL
     simPill.setOpaque(false);
     simPill.putClientProperty(FlatClientProperties.STYLE,
         "arc: 6; background: $Group.background; border: 1,1,1,1,$Component.borderColor,1,6;");
-    
+
     simStatusLabel = new JLabel();
     final var font = simStatusLabel.getFont().deriveFont(Font.BOLD, (float) AppPreferences.getScaled(11));
     simStatusLabel.setFont(font);

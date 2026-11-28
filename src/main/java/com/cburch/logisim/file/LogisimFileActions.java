@@ -171,7 +171,7 @@ public final class LogisimFileActions {
               final var circ1 = LibraryTools.getCircuitFromLibs(source, circName);
               if (circ1 == null) {
                 OptionPane.showMessageDialog(
-                    mergelib.getMainCircuit().getProject().getFrame(),
+                    mergelib.getMainCircuit() == null ? null : mergelib.getMainCircuit().getProject().getFrame(),
                     "Fatal internal error: Cannot find a referenced circuit",
                     "LogisimFileAction:",
                     OptionPane.ERROR_MESSAGE);
