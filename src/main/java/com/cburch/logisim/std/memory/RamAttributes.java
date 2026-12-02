@@ -17,11 +17,16 @@ import com.cburch.logisim.data.AttributeOption;
 import com.cburch.logisim.data.AttributeSet;
 import com.cburch.logisim.data.Attributes;
 import com.cburch.logisim.data.BitWidth;
+import com.cburch.logisim.gui.main.Frame;
+import com.cburch.logisim.instance.Instance;
 import com.cburch.logisim.instance.StdAttr;
 import com.cburch.logisim.prefs.AppPreferences;
 import java.awt.Font;
+import java.awt.Window;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JLabel;
+import javax.swing.JPopupMenu;
 
 public class RamAttributes extends AbstractAttributeSet {
 
@@ -53,6 +58,36 @@ public class RamAttributes extends AbstractAttributeSet {
           "byteenables",
           S.getter("ramByteEnables"),
           new AttributeOption[] {BUS_WITH_BYTEENABLES, BUS_WITHOUT_BYTE_ENABLES});
+  static final Attribute<Boolean> EDIT_CONTENTS =
+      new Attribute<>("editcontents", S.getter("romContentsValue")) {
+        @Override
+        public java.awt.Component getCellEditor(Window source, Boolean value) {
+          if (source instanceof Frame frame) {
+            final var comp = frame.getAttributeTableComponent();
+            if (comp != null && comp.getFactory() instanceof Ram ram) {
+              final var menu = new MemMenu(ram, Instance.getInstanceFor(comp));
+              menu.configureMenu(new JPopupMenu(), frame.getProject());
+              menu.doEdit();
+            }            
+          }
+          return new JLabel(toDisplayString(value));
+        }
+
+        @Override
+        public Boolean parse(String value) {
+          return false;
+        }
+
+        @Override
+        public String toDisplayString(Boolean value) {
+          return S.get("romContentsValue");
+        }
+
+        @Override
+        public boolean isToSave() {
+          return false;
+        }
+      };
   static final Attribute<Boolean> CLEAR_PIN =
       Attributes.forBoolean("clearpin", S.getter("RamClearPin"));
   private final ArrayList<Attribute<?>> myAttributes = new ArrayList<>();
@@ -95,6 +130,7 @@ public class RamAttributes extends AbstractAttributeSet {
     newList.add(Mem.ENABLES_ATTR);
     newList.add(ATTR_TYPE);
     newList.add(CLEAR_PIN);
+    newList.add(EDIT_CONTENTS);
     if (typeOfEnables.equals(Mem.USEBYTEENABLES)) {
       newList.add(StdAttr.TRIGGER);
       if (trigger.equals(StdAttr.TRIG_RISING) || trigger.equals(StdAttr.TRIG_FALLING)) {
@@ -166,6 +202,9 @@ public class RamAttributes extends AbstractAttributeSet {
     }
     if (attr == ATTR_TYPE) {
       return (V) ramType;
+    }
+    if (attr == EDIT_CONTENTS) {
+      return (V) Boolean.FALSE;
     }
     if (attr == StdAttr.LABEL) {
       return (V) label;

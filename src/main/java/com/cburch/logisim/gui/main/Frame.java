@@ -872,6 +872,21 @@ public class Frame extends LFrame.MainWindow implements LocaleListener {
     }
   }
 
+  public Component getAttributeTableComponent() {
+    final var model = attrTable.getAttrTableModel();
+
+    if (model instanceof AttrTableComponentModel componentModel) {
+      return componentModel.getComponent();
+    }
+
+    if (model instanceof AttrTableSelectionModel) {
+      final var components = layoutCanvas.getSelection().getComponents();
+      return components.size() == 1 ? components.iterator().next() : null;
+    }
+
+    return null;
+  }
+
   public void setVhdlSimulatorConsoleStatusVisible() {
     lastFraction = sanitizeVhdlConsoleSplitFraction(lastFraction);
     rightRegion.setFractionBounds(MIN_VHDL_CONSOLE_SPLIT, MAX_VHDL_CONSOLE_SPLIT);
