@@ -11,7 +11,6 @@ package com.cburch.logisim.gui.main;
 
 import com.cburch.logisim.circuit.Simulator;
 import com.cburch.logisim.circuit.SubcircuitFactory;
-
 import static com.cburch.logisim.gui.Strings.S;
 import com.cburch.logisim.gui.generic.ProjectExplorer;
 import com.cburch.logisim.gui.icons.symbolic.ChevronDownIcon;
@@ -202,7 +201,7 @@ public class UnifiedHeaderBar extends JPanel implements LocaleListener, ProjectL
         }
       }
     };
-    circuitPickerButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, AppPreferences.getScaled(13)));
+    circuitPickerButton.setFont(circuitPickerButton.getFont().deriveFont(Font.BOLD, AppPreferences.getScaled(13)));
     circuitPickerButton.setHorizontalTextPosition(SwingConstants.LEFT);
     circuitPickerButton.setIconTextGap(AppPreferences.getScaled(14));
     circuitPickerButton.putClientProperty(FlatClientProperties.STYLE,
@@ -435,20 +434,20 @@ public class UnifiedHeaderBar extends JPanel implements LocaleListener, ProjectL
   // Dropdown Popups
   // ---------------------------------------------------------------------------
   private void showCircuitMenu(JButton parent) {
-    JPopupMenu menu = new JPopupMenu();
+    final JPopupMenu menu = new JPopupMenu();
     for (final var tool : project.getLogisimFile().getTools()) {
       final var fact = tool.getFactory();
-      if (fact instanceof SubcircuitFactory factory) {
+      if (fact instanceof final SubcircuitFactory factory) {
         final var circ = factory.getSubcircuit();
-        JMenuItem item = new JMenuItem(factory.getSubcircuit().getName());
+        final JMenuItem item = new JMenuItem(circ.getName());
         if (project.getCurrentCircuit() == circ) {
           item.setFont(item.getFont().deriveFont(Font.BOLD));
         }
         item.addActionListener(e -> project.setCurrentCircuit(circ));
         menu.add(item);
-      } else if (fact instanceof VhdlEntity vhdl) {
+      } else if (fact instanceof final VhdlEntity vhdl) {
         final var hdl = vhdl.getContent();
-        JMenuItem item = new JMenuItem(hdl.getName());
+        final JMenuItem item = new JMenuItem(hdl.getName());
         if (project.getCurrentHdl() == hdl) {
           item.setFont(item.getFont().deriveFont(Font.BOLD));
         }
@@ -489,7 +488,6 @@ public class UnifiedHeaderBar extends JPanel implements LocaleListener, ProjectL
     for (int i = 0; i < MenuSimulate.SUPPORTED_TICK_FREQUENCIES.length; i++) {
       final var hz = MenuSimulate.SUPPORTED_TICK_FREQUENCIES[i];
       final var freqStr = freqStrs.get(i);
-
       JCheckBoxMenuItem item = new JCheckBoxMenuItem(freqStr, Math.abs(currentHz - hz) < 0.01);
       item.addActionListener(e -> {
         sim.setTickFrequency(hz);
