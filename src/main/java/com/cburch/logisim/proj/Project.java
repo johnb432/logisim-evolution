@@ -605,6 +605,7 @@ public class Project {
       for (final var l : fileListeners) {
         old.removeLibraryListener(l);
       }
+      old.stopAutosaveThread(false);
     }
     if (optionsFrame != null) {
       optionsFrame.dispose();
