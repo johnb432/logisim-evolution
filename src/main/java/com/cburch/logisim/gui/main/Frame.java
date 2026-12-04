@@ -1007,12 +1007,6 @@ public class Frame extends LFrame.MainWindow implements LocaleListener {
     }
   }
 
-  @Override
-  public void dispose() {
-    timer.cancel();
-    super.dispose();
-  }
-
   class MyProjectListener implements ProjectListener, LibraryListener, CircuitListener, PropertyChangeListener, ChangeListener {
     public void attributeListChanged(AttributeEvent e) {
       // Do nothing.
