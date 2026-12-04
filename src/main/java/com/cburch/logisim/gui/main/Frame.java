@@ -1006,12 +1006,6 @@ public class Frame extends LFrame.MainWindow implements LocaleListener {
       setAttrTableModel(new AttrTableComponentModel(project, circ, comp));
     }
   }
-  
-  @Override
-  public void dispose() {
-    timer.cancel();
-    super.dispose();
-  }
 
   class MyProjectListener implements ProjectListener, LibraryListener, CircuitListener, PropertyChangeListener, ChangeListener {
     public void attributeListChanged(AttributeEvent e) {
